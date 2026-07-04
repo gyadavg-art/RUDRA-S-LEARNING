@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>India Map Explorer</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <h1>🗺️ India Map Explorer</h1>
+  <div class="mode-switch" role="tablist" aria-label="Game mode">
+    <button id="tab-click" class="mode-tab active" role="tab" aria-selected="true">🎯 Find the State</button>
+    <button id="tab-drag" class="mode-tab" role="tab" aria-selected="false">✋ Drag &amp; Drop</button>
+  </div>
+  <div class="controls">
+    <button id="btn-mute" class="icon-btn" title="Mute/unmute voice" aria-label="Mute or unmute voice">🔊</button>
+    <button id="btn-repeat" class="icon-btn" title="Repeat prompt" aria-label="Repeat prompt">🔁</button>
+    <button id="btn-restart" class="icon-btn" title="Restart" aria-label="Restart game">🔄</button>
+  </div>
+</header>
+
+<div id="banner" class="banner">Tap "Start" to begin!</div>
+
+<div class="score-row">
+  <span id="score-pill" class="pill">Score: 0/0</span>
+  <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+</div>
+
+<main class="game-area">
+  <div id="map-wrap" class="map-wrap">
+    <svg id="india-map" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div id="tray" class="tray" hidden></div>
+</main>
+
+<div id="start-screen" class="overlay">
+  <div class="overlay-card">
+    <h2>India Map Explorer</h2>
+    <p>Learn where every state and union territory is on the map!</p>
+    <button id="btn-start" class="big-btn">▶️ Start</button>
+  </div>
+</div>
+
+<div id="summary-screen" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2>🎉 Great job!</h2>
+    <p id="summary-text"></p>
+    <button id="btn-play-again" class="big-btn">▶️ Play Again</button>
+  </div>
+</div>
+
+<script src="js/india-states-data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/map-render.js"></script>
+<script src="js/mode-click.js"></script>
+<script src="js/mode-drag.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
