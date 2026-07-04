@@ -1,14 +1,20 @@
 :root {
-  --color-bg: #fef6e4;
-  --color-primary: #6c5ce7;
-  --color-primary-dark: #4834d4;
-  --color-accent: #ff9f1c;
-  --color-correct: #2ecc71;
-  --color-incorrect: #ff5b5b;
-  --color-hint: #ffd93d;
-  --color-map-fill: #b8d4f0;
-  --color-map-stroke: #3b5779;
-  --color-text: #2d2a4a;
+  --color-bg-top: #e3f8f5;
+  --color-bg-bottom: #fff2e2;
+  --color-header-from: #0d9488;
+  --color-primary: #7c3aed;
+  --color-primary-dark: #4c1d95;
+  --color-accent: #f59e0b;
+  --color-accent-dark: #7c3f00;
+  --color-correct: #16a34a;
+  --color-correct-light: #4ade80;
+  --color-incorrect: #ef4444;
+  --color-hint: #facc15;
+  --color-hint-light: #fef08a;
+  --color-map-fill: #a7e6da;
+  --color-map-fill-hover: #79d6c3;
+  --color-map-stroke: #0f766e;
+  --color-text: #241b4a;
   --radius: 16px;
   font-family: -apple-system, "Segoe UI Rounded", "Trebuchet MS", "Comic Sans MS", sans-serif;
 }
@@ -19,7 +25,7 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: linear-gradient(160deg, var(--color-bg-top), var(--color-bg-bottom)) fixed;
   color: var(--color-text);
   min-height: 100vh;
 }
@@ -33,7 +39,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 20px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: linear-gradient(135deg, var(--color-header-from), var(--color-primary));
   color: white;
 }
 
@@ -65,7 +71,7 @@ body {
 
 .mode-tab.active {
   background: var(--color-accent);
-  color: #3a2400;
+  color: var(--color-accent-dark);
 }
 
 .controls {
@@ -134,7 +140,7 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-correct));
+  background: linear-gradient(90deg, var(--color-accent), var(--color-correct-light));
   transition: width 0.4s ease;
 }
 
@@ -152,7 +158,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 640px;
-  background: #eaf3fb;
+  background: #f2fdfb;
   border-radius: var(--radius);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
   padding: 10px;
@@ -174,7 +180,7 @@ body {
 }
 
 .state-shape:hover {
-  fill: #9cc0e8;
+  fill: var(--color-map-fill-hover);
 }
 
 .hit-overlay {
@@ -211,7 +217,7 @@ body {
 
 @keyframes hint-glow {
   0%, 100% { fill: var(--color-hint); }
-  50% { fill: #fff4b8; }
+  50% { fill: var(--color-hint-light); }
 }
 
 .map-label {
@@ -251,7 +257,7 @@ body {
   touch-action: none;
   cursor: grab;
   background: var(--color-accent);
-  color: #3a2400;
+  color: var(--color-accent-dark);
   font-weight: 800;
   font-size: 1.1rem;
   padding: 14px 26px;
@@ -280,7 +286,7 @@ body {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(45, 42, 74, 0.6);
+  background: rgba(20, 30, 48, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,7 +319,7 @@ body {
   font-size: 1.2rem;
   font-weight: 800;
   color: white;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: linear-gradient(135deg, var(--color-header-from), var(--color-primary-dark));
   cursor: pointer;
   margin-top: 12px;
   transition: transform 0.1s;
